@@ -1,0 +1,1268 @@
+<title>AI Foundry Operating Model</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap">
+
+<style>
+  :root {
+    --navy:         #0c1f3f;
+    --navy-mid:     #1d3461;
+    --navy-soft:    #2c4a7a;
+    --blue:         #3b72bf;
+    --blue-light:   #5a8fd4;
+    --amber:        #c87d10;
+    --amber-bg:     #fef3dc;
+    --amber-border: #e8a838;
+    --bg:           #f7f9fd;
+    --surface:      #ffffff;
+    --surface-2:    #edf1f8;
+    --border:       #d4ddf0;
+    --text:         #0c1f3f;
+    --text-2:       #3d5278;
+    --text-3:       #7a93b8;
+    --green:        #166534;
+    --green-bg:     #dcfce7;
+    --green-border: #86efac;
+    --slate-bg:     #f1f5fc;
+    --slate-border: #c5d2e8;
+    --teal:         #0e7490;
+    --teal-bg:      #ecfeff;
+    --teal-border:  #67e8f9;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --navy:         #c9d8f0;
+      --navy-mid:     #a8c0e8;
+      --navy-soft:    #8aabda;
+      --blue:         #6ba3e8;
+      --blue-light:   #8bbaf0;
+      --amber:        #f0b840;
+      --amber-bg:     #2a1e06;
+      --amber-border: #7a5010;
+      --bg:           #07111f;
+      --surface:      #0d1e36;
+      --surface-2:    #112240;
+      --border:       #1e3255;
+      --text:         #d8e6f8;
+      --text-2:       #94b0d8;
+      --text-3:       #5a78a0;
+      --green:        #4ade80;
+      --green-bg:     #052010;
+      --green-border: #166534;
+      --slate-bg:     #0f1d32;
+      --slate-border: #1e3255;
+      --teal:         #22d3ee;
+      --teal-bg:      #042830;
+      --teal-border:  #0e4a58;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --navy:         #c9d8f0;
+    --navy-mid:     #a8c0e8;
+    --navy-soft:    #8aabda;
+    --blue:         #6ba3e8;
+    --blue-light:   #8bbaf0;
+    --amber:        #f0b840;
+    --amber-bg:     #2a1e06;
+    --amber-border: #7a5010;
+    --bg:           #07111f;
+    --surface:      #0d1e36;
+    --surface-2:    #112240;
+    --border:       #1e3255;
+    --text:         #d8e6f8;
+    --text-2:       #94b0d8;
+    --text-3:       #5a78a0;
+    --green:        #4ade80;
+    --green-bg:     #052010;
+    --green-border: #166534;
+    --slate-bg:     #0f1d32;
+    --slate-border: #1e3255;
+    --teal:         #22d3ee;
+    --teal-bg:      #042830;
+    --teal-border:  #0e4a58;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    padding-inline: 20px;
+    padding-block: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 1.65;
+  }
+
+  .page {
+    max-width: 820px;
+    margin: 0 auto;
+    padding-block: 48px;
+  }
+
+  /* ── Header ── */
+  .doc-header {
+    background: linear-gradient(135deg, #0c1f3f 0%, #1d3461 60%, #2c4a7a 100%);
+    border-radius: 12px;
+    padding: 44px 48px;
+    margin-bottom: 48px;
+    color: #ffffff;
+  }
+
+  .doc-header .eyebrow {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #90aedd;
+    margin-bottom: 12px;
+  }
+
+  .doc-header h1 {
+    font-family: 'DM Serif Display', Georgia, serif;
+    font-size: clamp(24px, 4vw, 38px);
+    font-weight: 400;
+    color: #ffffff;
+    margin: 0 0 12px;
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+
+  .doc-header .subtitle {
+    font-size: 15px;
+    color: #a8c4e8;
+    margin: 0 0 28px;
+    max-width: 560px;
+    line-height: 1.6;
+  }
+
+  .doc-meta {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+    border-top: 1px solid rgba(255,255,255,0.12);
+    padding-top: 20px;
+    margin-top: 4px;
+  }
+
+  .doc-meta-item {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .doc-meta-item .label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #7a9cc8;
+  }
+
+  .doc-meta-item .value {
+    font-size: 13px;
+    color: #c8d8f0;
+    font-weight: 500;
+  }
+
+  /* ── Sections ── */
+  .section { margin-bottom: 44px; }
+
+  .section-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin-bottom: 8px;
+    display: block;
+  }
+
+  h2 {
+    font-family: 'DM Serif Display', Georgia, serif;
+    font-size: clamp(20px, 3vw, 27px);
+    font-weight: 400;
+    color: var(--navy);
+    margin: 0 0 16px;
+    line-height: 1.25;
+    text-wrap: balance;
+  }
+
+  h3 {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--navy);
+    margin: 0 0 10px;
+  }
+
+  p {
+    margin: 0 0 14px;
+    color: var(--text-2);
+    max-width: 68ch;
+  }
+
+  p:last-child { margin-bottom: 0; }
+
+  hr.divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 44px 0;
+  }
+
+  /* ── Callout box ── */
+  .callout {
+    border-left: 3px solid var(--blue);
+    background: var(--slate-bg);
+    border-radius: 0 8px 8px 0;
+    padding: 16px 20px;
+    margin-bottom: 20px;
+  }
+
+  .callout p {
+    margin: 0;
+    font-size: 14px;
+    color: var(--text-2);
+  }
+
+  /* ── Benefits list ── */
+  .benefit-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .benefit-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 14.5px;
+    color: var(--text-2);
+  }
+
+  .benefit-list li::before {
+    content: '';
+    display: block;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--blue);
+    margin-top: 8px;
+    flex-shrink: 0;
+  }
+
+  /* ── Tribe grid ── */
+  .tribe-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 16px;
+    margin-top: 4px;
+  }
+
+  .tribe-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    transition: box-shadow 0.2s;
+  }
+
+  .tribe-card:hover {
+    box-shadow: 0 4px 16px rgba(12,31,63,0.08);
+  }
+
+  .tribe-card-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  .tribe-name {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--navy);
+  }
+
+  .tribe-full-name {
+    font-size: 12px;
+    color: var(--text-3);
+    margin-top: 2px;
+  }
+
+  .badge-row {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    flex-shrink: 0;
+  }
+
+  .status-badge {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+
+  .status-badge.active {
+    background: var(--green-bg);
+    color: var(--green);
+    border: 1px solid var(--green-border);
+  }
+
+  .status-badge.onboarded {
+    background: var(--surface-2);
+    color: var(--text-3);
+    border: 1px solid var(--border);
+  }
+
+  .status-badge.insights {
+    background: var(--teal-bg);
+    color: var(--teal);
+    border: 1px solid var(--teal-border);
+  }
+
+  .tribe-env { margin-bottom: 10px; }
+
+  .env-row {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+    margin-bottom: 6px;
+    font-size: 13px;
+  }
+
+  .env-tag {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 2px 6px;
+    border-radius: 4px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .env-tag.nonprod {
+    background: var(--surface-2);
+    color: var(--text-3);
+    border: 1px solid var(--border);
+  }
+
+  .env-tag.prod {
+    background: var(--green-bg);
+    color: var(--green);
+    border: 1px solid var(--green-border);
+  }
+
+  .env-models { color: var(--text-2); line-height: 1.4; }
+
+  .model-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: 4px;
+  }
+
+  .model-chip {
+    font-size: 11px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 2px 6px;
+    color: var(--text-2);
+  }
+
+  .more-chip {
+    font-size: 11px;
+    background: var(--blue);
+    color: #fff;
+    border-radius: 4px;
+    padding: 2px 6px;
+    font-weight: 600;
+  }
+
+  .card-row {
+    border-top: 1px solid var(--border);
+    margin-top: 12px;
+    padding-top: 10px;
+  }
+
+  .card-row-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-3);
+    margin-bottom: 6px;
+  }
+
+  .project-item {
+    font-size: 12.5px;
+    color: var(--text-2);
+    padding: 2px 0;
+  }
+
+  .insights-name {
+    font-size: 12px;
+    font-family: 'DM Mono', 'Fira Code', monospace;
+    color: var(--teal);
+    padding: 2px 0;
+  }
+
+  .no-deployments {
+    font-size: 13px;
+    color: var(--text-3);
+    font-style: italic;
+  }
+
+  /* ── PoC callout ── */
+  .poc-box {
+    background: linear-gradient(135deg, #fef3dc, #fef9ee);
+    border: 1px solid #e8a838;
+    border-radius: 10px;
+    padding: 24px 28px;
+    margin-top: 8px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .poc-box {
+      background: #1e1405;
+      border-color: #7a5010;
+    }
+  }
+
+  :root[data-theme="dark"] .poc-box {
+    background: #1e1405;
+    border-color: #7a5010;
+  }
+
+  .poc-box h3 { color: var(--amber); margin-bottom: 8px; }
+  .poc-box p { color: var(--text-2); font-size: 14.5px; }
+
+  .poc-group {
+    display: inline-block;
+    font-family: 'DM Mono', 'Fira Code', monospace;
+    font-size: 13px;
+    font-weight: 600;
+    background: var(--surface);
+    border: 1px solid var(--amber-border);
+    border-radius: 6px;
+    padding: 4px 10px;
+    color: var(--amber);
+    margin-top: 6px;
+  }
+
+  /* ── Monitoring section ── */
+  .monitoring-box {
+    background: var(--teal-bg);
+    border: 1px solid var(--teal-border);
+    border-radius: 10px;
+    padding: 24px 28px;
+    margin-top: 8px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .monitoring-box {
+      background: var(--teal-bg);
+      border-color: var(--teal-border);
+    }
+  }
+
+  :root[data-theme="dark"] .monitoring-box {
+    background: var(--teal-bg);
+    border-color: var(--teal-border);
+  }
+
+  .monitoring-box h3 { color: var(--teal); margin-bottom: 8px; }
+  .monitoring-box p { color: var(--text-2); font-size: 14.5px; }
+
+  .rbac-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+    margin-top: 12px;
+  }
+
+  .rbac-table th {
+    text-align: left;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-3);
+    padding: 8px 12px;
+    border-bottom: 2px solid var(--border);
+  }
+
+  .rbac-table td {
+    padding: 9px 12px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text-2);
+    vertical-align: top;
+  }
+
+  .rbac-table tr:last-child td { border-bottom: none; }
+
+  .rbac-table td:first-child {
+    font-weight: 600;
+    color: var(--navy);
+    white-space: nowrap;
+  }
+
+  .rbac-table-wrap {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    background: var(--surface);
+    margin-top: 16px;
+    overflow-x: auto;
+  }
+
+  /* ── Workflow section ── */
+  .workflow-header {
+    background: linear-gradient(135deg, #1d3461 0%, #2c4a7a 100%);
+    border-radius: 10px 10px 0 0;
+    padding: 24px 28px 20px;
+    color: #ffffff;
+  }
+
+  .workflow-header .eyebrow {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #90aedd;
+    margin-bottom: 6px;
+  }
+
+  .workflow-header h3 {
+    font-family: 'DM Serif Display', Georgia, serif;
+    font-size: 20px;
+    font-weight: 400;
+    color: #ffffff;
+    margin: 0 0 6px;
+  }
+
+  .workflow-header p {
+    font-size: 13.5px;
+    color: #9ab4d8;
+    margin: 0;
+  }
+
+  .workflow-steps {
+    border: 1px solid var(--border);
+    border-top: none;
+    border-radius: 0 0 10px 10px;
+    background: var(--surface);
+    overflow: hidden;
+  }
+
+  .workflow-step {
+    display: flex;
+    gap: 20px;
+    padding: 18px 24px;
+    border-bottom: 1px solid var(--border);
+    align-items: flex-start;
+  }
+
+  .workflow-step:last-child { border-bottom: none; }
+
+  .step-num {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--navy-mid);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .step-num { background: #2c4a7a; }
+  }
+  :root[data-theme="dark"] .step-num { background: #2c4a7a; }
+
+  .step-content h4 {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--navy);
+    margin: 0 0 4px;
+  }
+
+  .step-content p {
+    font-size: 13.5px;
+    color: var(--text-2);
+    margin: 0;
+    max-width: none;
+  }
+
+  .step-content code,
+  code {
+    font-family: 'DM Mono', 'Fira Code', monospace;
+    font-size: 12px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1px 5px;
+    color: var(--blue);
+  }
+
+  /* ── Skills table ── */
+  .skills-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    margin-top: 12px;
+  }
+
+  .skills-table th {
+    text-align: left;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-3);
+    padding: 8px 12px;
+    border-bottom: 2px solid var(--border);
+  }
+
+  .skills-table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text-2);
+    vertical-align: top;
+  }
+
+  .skills-table tr:last-child td { border-bottom: none; }
+
+  .skills-table td:first-child {
+    font-family: 'DM Mono', 'Fira Code', monospace;
+    font-size: 12.5px;
+    color: var(--blue);
+    white-space: nowrap;
+    font-weight: 600;
+  }
+
+  .skills-table-wrap {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .skills-table tr:hover td,
+  .rbac-table tr:hover td { background: var(--surface-2); }
+
+  /* ── Roles & Responsibilities ── */
+  .roles-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 4px;
+  }
+
+  .role-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+  }
+
+  .role-card h3 {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--navy);
+    margin: 0 0 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .role-card ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .role-card ul li {
+    font-size: 13.5px;
+    color: var(--text-2);
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .role-card ul li::before {
+    content: '—';
+    color: var(--text-3);
+    flex-shrink: 0;
+    line-height: 1.65;
+  }
+
+  @media (max-width: 600px) {
+    .roles-grid { grid-template-columns: 1fr; }
+    .tribe-grid { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 520px) {
+    .doc-header { padding: 28px 22px; }
+    .poc-box, .monitoring-box { padding: 18px 18px; }
+    .workflow-header { padding: 18px 18px 14px; }
+    .workflow-step { padding: 14px 18px; gap: 14px; }
+  }
+</style>
+
+<div class="page">
+
+  <!-- Header -->
+  <div class="doc-header">
+    <div class="eyebrow">Platform Engineering · Internal Documentation</div>
+    <h1>Azure AI Foundry Operating Model</h1>
+    <p class="subtitle">
+      How Allica Bank provisions, governs, and operates Azure AI Foundry environments across tribes — including self-service model deployment via Claude Code and per-tribe Application Insights telemetry.
+    </p>
+    <div class="doc-meta">
+      <div class="doc-meta-item">
+        <span class="label">Owner</span>
+        <span class="value">Platform Engineering</span>
+      </div>
+      <div class="doc-meta-item">
+        <span class="label">Status</span>
+        <span class="value">Live</span>
+      </div>
+      <div class="doc-meta-item">
+        <span class="label">Environments</span>
+        <span class="value">Non-prod · Production</span>
+      </div>
+      <div class="doc-meta-item">
+        <span class="label">Region</span>
+        <span class="value">UK South</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Overview -->
+  <div class="section">
+    <span class="section-label">Overview</span>
+    <h2>A centrally managed, self-service AI platform</h2>
+    <p>
+      As demand for Azure AI Foundry continues to grow across the organisation, the Platform Engineering team is focused on reducing friction while ensuring a secure, governed, and scalable adoption model.
+    </p>
+    <p>
+      The Platform Team has established a centrally managed Azure AI Foundry service. Foundry accounts are provisioned, configured, and administered by the Platform Team to ensure consistency in security, networking, compliance, monitoring, and cost governance across the organisation.
+    </p>
+    <p>
+      Once onboarded, tribes operate in a self-service manner within their allocated Azure AI Foundry environment — creating and managing projects, deploying approved models, and developing AI solutions within the guardrails established by the Platform Team. This enables teams to innovate quickly while maintaining the required organisational controls.
+    </p>
+  </div>
+
+  <hr class="divider">
+
+  <!-- Benefits -->
+  <div class="section">
+    <span class="section-label">Benefits</span>
+    <h2>What this model provides</h2>
+    <ul class="benefit-list">
+      <li>Centrally managed Azure AI Foundry accounts operated and maintained by the Platform Team.</li>
+      <li>Consistent implementation of organisational security, networking, monitoring, and compliance standards across every tribe.</li>
+      <li>Self-service model deployment and project creation for onboarded tribes, guided by Claude Code skills with zero infrastructure knowledge required.</li>
+      <li>Reduced onboarding effort through standardised platform provisioning and automated pipeline validation.</li>
+      <li>Per-tribe Application Insights instances giving engineers direct visibility into model usage, latency, and error telemetry — integrated into the shared Log Analytics workspace.</li>
+      <li>A shared PoC environment enabling non-technical and business staff to explore and evaluate Azure AI capabilities without managing cloud infrastructure.</li>
+      <li>Faster adoption of AI services while maintaining appropriate governance, quota controls, and oversight.</li>
+    </ul>
+  </div>
+
+  <hr class="divider">
+
+  <!-- Deployed Foundries -->
+  <div class="section">
+    <span class="section-label">Deployed Environments</span>
+    <h2>Foundry environments by tribe</h2>
+    <p>
+      Eight tribes have been onboarded to Azure AI Foundry, each with a dedicated account provisioned across both non-production and production environments in the UK South region. Tribes marked <span class="status-badge insights" style="vertical-align:middle">App Insights</span> have a dedicated Application Insights instance for telemetry monitoring.
+    </p>
+
+    <div class="tribe-grid">
+
+      <!-- PoC -->
+      <div class="tribe-card">
+        <div class="tribe-card-header">
+          <div>
+            <div class="tribe-name">PoC</div>
+            <div class="tribe-full-name">Proof of Concept — shared environment</div>
+          </div>
+          <div class="badge-row">
+            <span class="status-badge active">Active</span>
+          </div>
+        </div>
+        <div class="tribe-env">
+          <div class="env-row">
+            <span class="env-tag nonprod">Non-prod</span>
+            <div class="env-models">
+              <div class="model-chips">
+                <span class="model-chip">gpt-4o</span>
+                <span class="model-chip">gpt-4.1</span>
+                <span class="model-chip">gpt-5</span>
+                <span class="model-chip">gpt-5.4</span>
+                <span class="model-chip">gpt-5.6-sol</span>
+                <span class="model-chip">o1-preview</span>
+                <span class="model-chip">o3</span>
+                <span class="more-chip">+15 more</span>
+              </div>
+            </div>
+          </div>
+          <div class="env-row">
+            <span class="env-tag prod">Prod</span>
+            <div class="env-models">
+              <div class="model-chips">
+                <span class="model-chip">gpt-4o</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="card-row">
+          <div class="card-row-label">Projects</div>
+          <div class="project-item">POC Chat — abl-dev-poc-chat-mfp</div>
+          <div class="project-item">POC App — abl-dev-poc-app-mfp</div>
+        </div>
+      </div>
+
+      <!-- Payments -->
+      <div class="tribe-card">
+        <div class="tribe-card-header">
+          <div>
+            <div class="tribe-name">Payments</div>
+            <div class="tribe-full-name">Payments tribe</div>
+          </div>
+          <div class="badge-row">
+            <span class="status-badge active">Active</span>
+            <span class="status-badge insights">App Insights</span>
+          </div>
+        </div>
+        <div class="tribe-env">
+          <div class="env-row">
+            <span class="env-tag nonprod">Non-prod</span>
+            <div class="env-models">
+              <div class="model-chips">
+                <span class="model-chip">gpt-5.6-sol</span>
+                <span class="model-chip">gpt-5.6-terra</span>
+                <span class="model-chip">gpt-5.6-luna</span>
+              </div>
+            </div>
+          </div>
+          <div class="env-row">
+            <span class="env-tag prod">Prod</span>
+            <div class="env-models">
+              <div class="model-chips">
+                <span class="model-chip">gpt-5.6-sol</span>
+                <span class="model-chip">gpt-5.6-terra</span>
+                <span class="model-chip">gpt-5.6-luna</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="card-row">
+          <div class="card-row-label">Telemetry</div>
+          <div class="insights-name">abl-&lt;env&gt;-payments-uks-mf-insights</div>
+        </div>
+      </div>
+
+      <!-- Fintools -->
+      <div class="tribe-card">
+        <div class="tribe-card-header">
+          <div>
+            <div class="tribe-name">Fintools</div>
+            <div class="tribe-full-name">Financial Tools tribe</div>
+          </div>
+          <div class="badge-row">
+            <span class="status-badge active">Active</span>
+            <span class="status-badge insights">App Insights</span>
+          </div>
+        </div>
+        <div class="tribe-env">
+          <div class="env-row">
+            <span class="env-tag nonprod">Non-prod</span>
+            <div class="env-models">
+              <div class="model-chips">
+                <span class="model-chip">gpt-4o</span>
+              </div>
+            </div>
+          </div>
+          <div class="env-row">
+            <span class="env-tag prod">Prod</span>
+            <div class="env-models">
+              <div class="model-chips">
+                <span class="model-chip">gpt-4o</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="card-row">
+          <div class="card-row-label">Projects</div>
+          <div class="project-item">Fintools Main — abl-dev-fintools-main-mfp</div>
+          <div class="project-item">Smart Bulk Payments — abl-dev-fintools-smart-bulk-payments-mfp</div>
+        </div>
+        <div class="card-row">
+          <div class="card-row-label">Telemetry</div>
+          <div class="insights-name">abl-&lt;env&gt;-fintools-uks-mf-insights</div>
+        </div>
+      </div>
+
+      <!-- DigiOps -->
+      <div class="tribe-card">
+        <div class="tribe-card-header">
+          <div>
+            <div class="tribe-name">DigiOps</div>
+            <div class="tribe-full-name">Digital Operations tribe</div>
+          </div>
+          <div class="badge-row">
+            <span class="status-badge active">Active</span>
+            <span class="status-badge insights">App Insights</span>
+          </div>
+        </div>
+        <div class="tribe-env">
+          <div class="env-row">
+            <span class="env-tag nonprod">Non-prod</span>
+            <div class="env-models">
+              <div class="model-chips">
+                <span class="model-chip">gpt-5</span>
+                <span class="model-chip">gpt-5.4</span>
+                <span class="model-chip">gpt-5.4-nano</span>
+                <span class="model-chip">gpt-chat-latest</span>
+              </div>
+            </div>
+          </div>
+          <div class="env-row">
+            <span class="env-tag prod">Prod</span>
+            <div class="env-models">
+              <span class="no-deployments">Not yet deployed</span>
+            </div>
+          </div>
+        </div>
+        <div class="card-row">
+          <div class="card-row-label">Telemetry</div>
+          <div class="insights-name">abl-&lt;env&gt;-digiops-uks-mf-insights</div>
+        </div>
+      </div>
+
+      <!-- DigiChan -->
+      <div class="tribe-card">
+        <div class="tribe-card-header">
+          <div>
+            <div class="tribe-name">DigiChan</div>
+            <div class="tribe-full-name">Digital Channels tribe</div>
+          </div>
+          <div class="badge-row">
+            <span class="status-badge onboarded">Onboarded</span>
+            <span class="status-badge insights">App Insights</span>
+          </div>
+        </div>
+        <div class="tribe-env">
+          <span class="no-deployments">Account provisioned. No model deployments or projects configured yet.</span>
+        </div>
+        <div class="card-row">
+          <div class="card-row-label">Telemetry</div>
+          <div class="insights-name">abl-&lt;env&gt;-digichan-uks-mf-insights</div>
+        </div>
+      </div>
+
+      <!-- Finance -->
+      <div class="tribe-card">
+        <div class="tribe-card-header">
+          <div>
+            <div class="tribe-name">Finance</div>
+            <div class="tribe-full-name">Finance tribe</div>
+          </div>
+          <div class="badge-row">
+            <span class="status-badge onboarded">Onboarded</span>
+            <span class="status-badge insights">App Insights</span>
+          </div>
+        </div>
+        <div class="tribe-env">
+          <span class="no-deployments">Account provisioned. No model deployments or projects configured yet.</span>
+        </div>
+        <div class="card-row">
+          <div class="card-row-label">Telemetry</div>
+          <div class="insights-name">abl-&lt;env&gt;-finance-uks-mf-insights</div>
+        </div>
+      </div>
+
+      <!-- Lending -->
+      <div class="tribe-card">
+        <div class="tribe-card-header">
+          <div>
+            <div class="tribe-name">Lending</div>
+            <div class="tribe-full-name">Lending tribe</div>
+          </div>
+          <div class="badge-row">
+            <span class="status-badge onboarded">Onboarded</span>
+            <span class="status-badge insights">App Insights</span>
+          </div>
+        </div>
+        <div class="tribe-env">
+          <span class="no-deployments">Account provisioned. No model deployments or projects configured yet.</span>
+        </div>
+        <div class="card-row">
+          <div class="card-row-label">Telemetry</div>
+          <div class="insights-name">abl-&lt;env&gt;-lending-uks-mf-insights</div>
+        </div>
+      </div>
+
+      <!-- Growth -->
+      <div class="tribe-card">
+        <div class="tribe-card-header">
+          <div>
+            <div class="tribe-name">Growth</div>
+            <div class="tribe-full-name">Growth tribe</div>
+          </div>
+          <div class="badge-row">
+            <span class="status-badge onboarded">Onboarded</span>
+            <span class="status-badge insights">App Insights</span>
+          </div>
+        </div>
+        <div class="tribe-env">
+          <span class="no-deployments">Account provisioned. No model deployments or projects configured yet.</span>
+        </div>
+        <div class="card-row">
+          <div class="card-row-label">Telemetry</div>
+          <div class="insights-name">abl-&lt;env&gt;-growth-uks-mf-insights</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- Monitoring & Telemetry -->
+  <div class="section">
+    <span class="section-label">Monitoring &amp; Telemetry</span>
+    <h2>Application Insights per tribe</h2>
+    <p>
+      Each tribe's Foundry account now has a dedicated <strong>Azure Application Insights</strong> instance, provisioned and managed by the Platform Team. This gives tribe engineers direct visibility into model usage, request latency, error rates, and OpenTelemetry traces — all surfaced in the Azure portal without any additional instrumentation setup.
+    </p>
+
+    <div class="monitoring-box">
+      <h3>How it works</h3>
+      <p>
+        Each instance is workspace-based, backed by the shared core Log Analytics workspace. This keeps Foundry diagnostic logs and application-level traces co-located in the same workspace — consistent with the rest of Allica's monitoring estate and enabling cross-resource queries where needed.
+      </p>
+      <p style="margin-top:12px;">
+        Instances are provisioned only in the primary region (UK South) per tribe per environment, avoiding duplicate data across regions. The PoC environment is excluded, as it is a shared exploratory environment rather than a production service requiring ongoing telemetry.
+      </p>
+      <p style="margin-top:12px;">
+        Enablement is platform-controlled: the Platform Engineering team manages which tribes have Application Insights active via a central allowlist in the platform configuration. Tribes do not need to request or configure this themselves.
+      </p>
+    </div>
+
+    <div class="rbac-table-wrap">
+      <table class="rbac-table">
+        <thead>
+          <tr>
+            <th>Principal</th>
+            <th>Role assigned</th>
+            <th>What it enables</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Tribe's Entra group</td>
+            <td>Monitoring Reader</td>
+            <td>Tribe engineers can view telemetry, traces, and metrics for their Foundry account in the Azure portal</td>
+          </tr>
+          <tr>
+            <td>Foundry account MSI</td>
+            <td>Monitoring Metrics Publisher</td>
+            <td>The Foundry account can publish OpenTelemetry metrics directly to the tribe's Application Insights instance</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p style="margin-top: 16px;">
+      The naming convention for each instance is <code>abl-&lt;env&gt;-&lt;tribe&gt;-uks-mf-insights</code>. Tribe engineers can find their instance in the Azure portal under their tribe's resource group, or navigate directly from the Foundry account's diagnostic settings.
+    </p>
+  </div>
+
+  <hr class="divider">
+
+  <!-- Deploying via Claude -->
+  <div class="section">
+    <span class="section-label">Self-Service Deployments</span>
+    <h2>Deploying models and projects via Claude Code</h2>
+    <p>
+      All model deployments and project creation for tribe-owned Foundry environments are performed through <strong>Claude Code</strong> — Anthropic's AI coding assistant. The Platform Team has built a set of purpose-built skills (guided workflows) that encode the validated steps, quota checks, and safety guardrails for each operation. No Azure infrastructure knowledge or manual Terraform authoring is required.
+    </p>
+
+    <div style="margin-top: 20px; margin-bottom: 24px;">
+      <div class="workflow-header">
+        <div class="eyebrow">Claude Code Workflow</div>
+        <h3>How a tribe deploys a model or project</h3>
+        <p>The skill handles parameter validation, HCL generation, quota gates, and CI pipeline checks automatically.</p>
+      </div>
+      <div class="workflow-steps">
+        <div class="workflow-step">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <h4>Load the skill in Claude Code</h4>
+            <p>A tribe engineer opens Claude Code and invokes the relevant skill — <code>/deploy-model</code> to add or update a model deployment, or <code>/create-foundry-project</code> to create a new Foundry project. Claude loads the skill and begins an interactive guided workflow.</p>
+          </div>
+        </div>
+        <div class="workflow-step">
+          <div class="step-num">2</div>
+          <div class="step-content">
+            <h4>Claude guides the configuration</h4>
+            <p>Claude asks for the required parameters — model name, version, SKU, capacity, RAI policy, and project metadata. It validates inputs against the approved model catalogue, checks quota availability, and generates the correct HCL entry in the tribe's configuration file (<code>terragrunt/&lt;env&gt;/&lt;tribe&gt;.hcl</code>).</p>
+          </div>
+        </div>
+        <div class="workflow-step">
+          <div class="step-num">3</div>
+          <div class="step-content">
+            <h4>Pull Request raised on GitHub</h4>
+            <p>Claude commits the change and raises a pull request against the tribe's configuration file in the <code>PET-microsoft_foundry</code> repository. The PR includes a clear description of what is being deployed and why.</p>
+          </div>
+        </div>
+        <div class="workflow-step">
+          <div class="step-num">4</div>
+          <div class="step-content">
+            <h4>CODEOWNERS review and approve</h4>
+            <p>Each tribe's configuration file is governed by CODEOWNERS in GitHub. Changes must be reviewed and approved by the tribe's designated code owners — typically the tribe's engineering leads — before they can be merged. This provides a human governance gate at the tribe level, ensuring accountability remains with the team requesting the change.</p>
+          </div>
+        </div>
+        <div class="workflow-step">
+          <div class="step-num">5</div>
+          <div class="step-content">
+            <h4>Automated CI validation</h4>
+            <p>On pull request creation, the CI pipeline runs format checks, HCL rendering, Terraform validation, and quota gate checks. Only changes that pass all gates are eligible to merge.</p>
+          </div>
+        </div>
+        <div class="workflow-step">
+          <div class="step-num">6</div>
+          <div class="step-content">
+            <h4>Deployment to Azure</h4>
+            <p>On merge to the main branch, Terragrunt applies the change to the relevant environment. Production deployments additionally require two manual approval gates in the pipeline before <code>apply</code> runs, in line with the Change Management Window (CMW) requirements.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h3>Available Claude Code skills</h3>
+    <p>The following skills are available to tribe engineers via the Claude Code CLI or IDE extension:</p>
+
+    <div class="skills-table-wrap">
+      <table class="skills-table">
+        <thead>
+          <tr>
+            <th>Skill</th>
+            <th>Purpose</th>
+            <th>Who uses it</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>/deploy-model</td>
+            <td>Add a new model deployment or update an existing one (model name, version, SKU, capacity)</td>
+            <td>Tribe engineers</td>
+          </tr>
+          <tr>
+            <td>/create-foundry-project</td>
+            <td>Create a new Azure AI Foundry project within a tribe's account</td>
+            <td>Tribe engineers</td>
+          </tr>
+          <tr>
+            <td>/onboard-new-foundry</td>
+            <td>Onboard a new tribe, provisioning a Foundry account across both environments</td>
+            <td>Platform Engineering</td>
+          </tr>
+          <tr>
+            <td>/offboard-model</td>
+            <td>Remove a model deployment from a tribe's Foundry account</td>
+            <td>Tribe engineers / Platform Engineering</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout" style="margin-top: 16px;">
+      <p>Skills can be installed via the Claude marketplace (<code>/plugin marketplace add allicabankltd/ai-knowledgebase</code>) or individually with <code>gh skill install allicabankltd/ai-knowledgebase &lt;skill-name&gt;</code>. Claude Code will auto-install missing skills on first use.</p>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- PoC Environment -->
+  <div class="section">
+    <span class="section-label">PoC Environment</span>
+    <h2>The shared Proof of Concept environment</h2>
+    <p>
+      To support business users, analysts, and other non-technical staff who require access to Azure AI capabilities but do not need dedicated Azure resources, a shared Proof of Concept (PoC) Azure AI Foundry environment has been provisioned within the non-production estate.
+    </p>
+
+    <div class="poc-box">
+      <h3>Designed for non-technology staff</h3>
+      <p>
+        This environment is intended for employees who want to explore Azure AI Foundry capabilities, validate business use cases, and gain hands-on experience with generative AI services — without the overhead of managing cloud infrastructure or requesting a dedicated tribal account. It is particularly suited to business teams, operations staff, analysts, and anyone evaluating AI use cases ahead of a formal product investment.
+      </p>
+      <p style="margin-top: 12px;">
+        The PoC environment has a broad set of models available in non-production (including GPT-4o, GPT-5 variants, o1, o3, Llama 4, Kimi, Mistral, and embedding models), and two projects — <strong>POC Chat</strong> and <strong>POC App</strong> — ready to use out of the box.
+      </p>
+      <p style="margin-top: 12px;">Access is requested via the Service Desk and granted through membership of the following Microsoft Entra ID group:</p>
+      <div class="poc-group">abl-nonprod-poc-foundry-user</div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- Roles & Responsibilities -->
+  <div class="section">
+    <span class="section-label">Governance</span>
+    <h2>Roles and responsibilities</h2>
+    <div class="roles-grid">
+      <div class="role-card">
+        <h3>Platform Engineering</h3>
+        <ul>
+          <li>Provision and manage Azure AI Foundry accounts for each tribe.</li>
+          <li>Maintain security, networking, governance, and monitoring controls.</li>
+          <li>Define approved models, quotas, and platform guardrails.</li>
+          <li>Manage Application Insights provisioning and telemetry access for each tribe.</li>
+          <li>Author and maintain Claude Code skills for self-service operations.</li>
+          <li>Provide onboarding and operational support to tribes.</li>
+          <li>Hold final CODEOWNERS fallback review on all configuration changes.</li>
+        </ul>
+      </div>
+      <div class="role-card">
+        <h3>Tribes &amp; Product Teams</h3>
+        <ul>
+          <li>Create and manage projects within their assigned Foundry environment via Claude Code.</li>
+          <li>Deploy and utilise approved AI models using the <code>/deploy-model</code> skill.</li>
+          <li>Designate CODEOWNERS (engineering leads) to review and approve their tribe's configuration changes.</li>
+          <li>Monitor model performance and usage via their tribe's Application Insights instance.</li>
+          <li>Develop, test, and maintain AI-powered solutions on their Foundry projects.</li>
+          <li>Ensure solutions comply with organisational data handling and usage policies.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="section">
+    <p style="font-size: 13px; color: var(--text-3); max-width: none;">
+      This document is maintained by Platform Engineering and reflects the live state of the <code>PET-microsoft_foundry</code> repository. For onboarding requests, model additions, telemetry access queries, or general support, raise a ticket via the Service Desk or contact the Platform Engineering team directly.
+    </p>
+  </div>
+
+</div>
