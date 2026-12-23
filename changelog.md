@@ -4,6 +4,7 @@ tags:
   - changelog
   - vault
 created: 2026-06-08
+updated: 2026-11-17
 ---
 
 # Vault Change Log
@@ -27,3 +28,4 @@ Track structural and index updates across the vault.
 - 2026-06-08: Added per-skill top-level note files in each skill folder and switched Oladapo.md links from SKILL.md files to those notes.
 - 2026-06-08: Enforced policy that Oladapo.md must not link directly to SKILL.md files and added a dedicated skill-format-guide skill.
 - 2026-06-08: Added a dedicated skills changelog under ObsidianSkills and updated skill policies to route skill-specific changes there.
+- 2026-11-17: Expanded the 2026 end-of-year self-assessment with documented post-midyear Azure AI Foundry, GCP governance and access, and Front Door work-log evidence.
