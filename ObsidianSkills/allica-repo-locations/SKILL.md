@@ -20,11 +20,17 @@ Most repos follow the `PET-<name>` prefix (Platform Engineering Team). The list 
 **auto-generated weekly** by `scripts/update_repo_list.sh` — do not edit between the markers by hand.
 
 <!-- BEGIN AUTO-REPOS -->
-_Last refreshed: 2026-07-01 · 13 repos_
+_Last refreshed: 2026-12-23 · 22 repos_
 
 - `PET-AI-Rules`
+- `PET-app_gateways`
+- `PET-azure_devops_agents`
+- `PET-cloudflare`
 - `PET-container_app_environments`
+- `PET-core_infrastructure`
+- `PET-devops_repos_pipelines`
 - `PET-dns`
+- `PET-front_door`
 - `PET-gcp_governance`
 - `PET-gcp_infra`
 - `PET-ocr`
@@ -33,9 +39,22 @@ _Last refreshed: 2026-07-01 · 13 repos_
 - `PET-private_dns_resolver`
 - `PET-private_endpoints`
 - `PET-self-serv-storage`
+- `PET-self_serv_foundry`
+- `PET-sftp_external`
 - `PET-terraform_modules`
-- `codebase`
+- `ai-knowledgebase`
+- `pet-microsoft-foundry`
 <!-- END AUTO-REPOS -->
+
+## Not a Repo: `codebase`
+`/home/dapo/desktop/allica-repo/codebase` sits under the repo root but is **not a git repo** — it
+holds Oladapo's notes and ideas. Do not treat it as a code repo (no branches, PRs or work-logs).
+Its contents are being migrated into this vault (`/mnt/c/my-vault`):
+
+- When looking for an existing note or idea, check both `codebase/` and the vault.
+- Write new notes in the vault only, following [[ObsidianSkills/daily-notes/SKILL|Daily Notes Skill]]
+  and the frontmatter/wikilink conventions in `CLAUDE.md`.
+- The weekly refresh script excludes `codebase` from the repo list below.
 
 ## Weekly Refresh
 The repo list above is kept current by a script that runs once a week:
@@ -48,7 +67,7 @@ The repo list above is kept current by a script that runs once a week:
 
 ## Steps
 1. When asked to find, read, clone, or work in an Allica platform repo, start from `/home/dapo/desktop/allica-repo`.
-2. If the exact repo is unknown, run `ls -1 /home/dapo/desktop/allica-repo` and match by name.
+2. If the exact repo is unknown, run `ls -1 /home/dapo/desktop/allica-repo` and match by name (ignore `codebase` — it is notes, not a repo).
 3. For a specific repo, use `/home/dapo/desktop/allica-repo/<repo-name>`.
 4. For agent behaviour rules (Jira/CMW/MCP/Terraform), read from `PET-AI-Rules/rules/` — the canonical source mirrored in this vault's `rules/`.
 5. Never invent a path outside this root for Allica platform work; confirm with `ls` if unsure.

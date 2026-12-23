@@ -9,6 +9,8 @@ set -euo pipefail
 VAULT_DIR="/mnt/c/my-vault"
 REPO_ROOT="/home/dapo/desktop/allica-repo"
 APPLY=0
+# Subdirectories of REPO_ROOT that are not repos (codebase = notes being migrated to the vault).
+EXCLUDES_REGEX="^(codebase)$"
 
 usage() {
   echo "Usage: $0 [--apply] [--vault /path/to/vault] [--repo-root /path/to/repos]"
@@ -42,7 +44,7 @@ if ! grep -qF "$BEGIN_MARKER" "$SKILL_FILE" || ! grep -qF "$END_MARKER" "$SKILL_
 fi
 
 # Current repo list (immediate subdirectories, sorted).
-mapfile -t repos < <(find "$REPO_ROOT" -mindepth 1 -maxdepth 1 -type d -printf '%f\n' | sort)
+mapfile -t repos < <(find "$REPO_ROOT" -mindepth 1 -maxdepth 1 -type d -printf '%f\n' | grep -Ev "$EXCLUDES_REGEX" | sort)
 count="${#repos[@]}"
 today="$(date +%F)"
 
